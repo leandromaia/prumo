@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+
+actor "Family Steward" as FS
+
+rectangle "Financial Planning" {
+
+usecase "Manage Expected\nExpenses" as UC01
+usecase "Manage Expected\nIncome" as UC02
+usecase "Register Family\nContributions" as UC03
+usecase "Register Manual\nTransaction" as UC04
+usecase "Register\nInvestments" as UC05
+
+}
+
+FS --> UC01
+FS --> UC02
+FS --> UC03
+FS --> UC04
+FS --> UC05
+
+@enduml

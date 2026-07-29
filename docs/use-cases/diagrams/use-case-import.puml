@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+
+actor "Family Steward" as FS
+
+rectangle "Financial Import" {
+
+usecase "Import Credit Card\nStatement" as UC06
+usecase "Import Bank\nStatement" as UC07
+usecase "Import Payslip" as UC08
+
+usecase "Extract Financial\nData" as UC09
+
+usecase "Automatically\nCategorize\nTransactions" as UC10
+
+usecase "Review Suggested\nCategories" as UC11
+
+}
+
+FS --> UC06
+FS --> UC07
+FS --> UC08
+
+UC06 --> UC09 : <<include>>
+UC07 --> UC09 : <<include>>
+UC08 --> UC09 : <<include>>
+
+UC09 --> UC10 : <<include>>
+UC10 --> UC11 : <<include>>
+
+@enduml

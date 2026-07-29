@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+
+actor "Family Steward" as FS
+
+rectangle "Financial Analysis" {
+
+usecase "View Financial\nDashboard" as UC12
+
+usecase "View Expense\nDetails" as UC13
+
+usecase "View Income\nDetails" as UC14
+
+}
+
+FS --> UC12
+
+UC12 --> UC13 : <<extend>>
+UC12 --> UC14 : <<extend>>
+
+@enduml
