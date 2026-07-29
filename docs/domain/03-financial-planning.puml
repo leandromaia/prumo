@@ -1,0 +1,80 @@
+@startuml
+title Prumo - Financial Planning Model
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+hide empty methods
+hide circle
+
+package "Financial Planning" {
+
+class Household {
+    +id : UUID
+    +name : String
+}
+
+class FinancialCommitment {
+    +id : UUID
+    +description : String
+    +plannedAmount : Money
+    +startDate : LocalDate
+    +endDate : LocalDate
+    +active : Boolean
+}
+
+class FinancialTransaction {
+    +id : UUID
+    +amount : Money
+    +transactionDate : LocalDate
+    +planningType : PlanningType
+}
+
+class Category
+
+class FinancialSource
+
+class RecurrencePattern {
+    +frequency : RecurrenceFrequency
+    +interval : Integer
+}
+
+Household "1" o-- "*" FinancialCommitment
+
+FinancialCommitment "1" --> "1" Category
+
+FinancialCommitment "0..1" --> FinancialSource
+
+FinancialCommitment "1" --> "1" RecurrencePattern
+
+FinancialCommitment "1" --> "*" FinancialTransaction : generates >
+
+}
+
+enum CommitmentType {
+Expense
+Income
+Investment
+}
+
+enum PlanningType {
+Planned
+Actual
+}
+
+enum RecurrenceFrequency {
+OneTime
+Weekly
+Monthly
+Quarterly
+Yearly
+}
+
+FinancialCommitment --> CommitmentType
+FinancialTransaction --> PlanningType
+RecurrencePattern --> RecurrenceFrequency
+
+@enduml

@@ -1,0 +1,125 @@
+@startuml
+title Prumo - Financial Domain Model
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+hide empty methods
+hide circle
+
+package "Financial Domain" {
+
+class Household {
+    +id : UUID
+    +name : String
+    +currency : Currency
+}
+
+class FinancialPeriod {
+    +id : UUID
+    +year : Integer
+    +month : Integer
+    +status : PeriodStatus
+}
+
+class FinancialTransaction {
+    +id : UUID
+    +description : String
+    +amount : Money
+    +transactionDate : LocalDate
+
+    +transactionType : TransactionType
+    +planningType : PlanningType
+    +origin : TransactionOrigin
+    +status : TransactionStatus
+}
+
+class Category {
+    +id : UUID
+    +name : String
+}
+
+class Merchant {
+    +id : UUID
+    +name : String
+}
+
+class FinancialSource {
+    +id : UUID
+    +name : String
+}
+
+class RecurrencePattern {
+    +id : UUID
+    +frequency : RecurrenceFrequency
+    +interval : Integer
+    +startDate : LocalDate
+    +endDate : LocalDate
+}
+
+Household "1" o-- "*" FinancialPeriod
+
+FinancialPeriod "1" o-- "*" FinancialTransaction
+
+FinancialTransaction "*" --> "1" Category
+
+FinancialTransaction "*" --> "0..1" Merchant
+
+FinancialTransaction "*" --> "0..1" FinancialSource
+
+FinancialTransaction "*" --> "0..1" RecurrencePattern
+
+}
+
+enum TransactionType {
+Expense
+Income
+Investment
+}
+
+enum PlanningType {
+Planned
+Actual
+}
+
+enum TransactionOrigin {
+Manual
+CreditCardStatement
+BankStatement
+Payslip
+Boleto
+}
+
+enum TransactionStatus {
+Pending
+Confirmed
+Cancelled
+}
+
+enum PeriodStatus {
+Open
+Closed
+Archived
+}
+
+enum RecurrenceFrequency {
+OneTime
+Weekly
+Monthly
+Quarterly
+Yearly
+}
+
+FinancialTransaction --> TransactionType
+FinancialTransaction --> PlanningType
+FinancialTransaction --> TransactionOrigin
+FinancialTransaction --> TransactionStatus
+
+FinancialPeriod --> PeriodStatus
+
+RecurrencePattern --> RecurrenceFrequency
+
+@enduml

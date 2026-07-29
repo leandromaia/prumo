@@ -1,0 +1,76 @@
+@startuml
+title Prumo - Financial Document Domain Model
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+hide empty methods
+hide circle
+
+package "Financial Documents" {
+
+abstract class FinancialDocument {
+    +id : UUID
+    +fileName : String
+    +fileType : DocumentType
+    +importedAt : LocalDateTime
+    +checksum : String
+}
+
+class CreditCardStatement
+class BankStatement
+class Payslip
+class Boleto
+
+FinancialDocument <|-- CreditCardStatement
+FinancialDocument <|-- BankStatement
+FinancialDocument <|-- Payslip
+FinancialDocument <|-- Boleto
+
+class ImportedEntry {
+    +id : UUID
+    +lineNumber : Integer
+    +description : String
+    +amount : Money
+    +transactionDate : LocalDate
+    +confidence : Double
+}
+
+class FinancialTransaction {
+    +id : UUID
+    +description : String
+    +amount : Money
+}
+
+class Category
+
+class CategorizationSuggestion {
+    +confidence : Double
+    +accepted : Boolean
+}
+
+FinancialDocument "1" o-- "*" ImportedEntry
+
+ImportedEntry "1" --> "1" FinancialTransaction : creates >
+
+ImportedEntry "1" --> "0..1" CategorizationSuggestion
+
+CategorizationSuggestion --> Category : suggested >
+
+FinancialTransaction --> Category
+
+}
+
+enum DocumentType {
+CreditCardStatement
+BankStatement
+Payslip
+Boleto
+}
+
+FinancialDocument --> DocumentType
+
+@enduml

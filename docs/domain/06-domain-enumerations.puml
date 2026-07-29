@@ -1,0 +1,99 @@
+@startuml
+title Prumo - Domain Enumerations
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+hide circle
+
+enum CommitmentType {
+Expense
+Income
+Investment
+}
+
+enum PlanningType {
+Planned
+Actual
+}
+
+enum TransactionType {
+Expense
+Income
+Investment
+}
+
+enum TransactionOrigin {
+Manual
+CreditCardStatement
+BankStatement
+Payslip
+Boleto
+}
+
+enum TransactionStatus {
+Pending
+Confirmed
+Cancelled
+Archived
+}
+
+enum ReconciliationStatus {
+PlannedOnly
+ActualOnly
+Matched
+DifferentAmount
+Ignored
+}
+
+enum PeriodStatus {
+Open
+Closed
+Archived
+}
+
+enum DocumentType {
+CreditCardStatement
+BankStatement
+Payslip
+Boleto
+}
+
+enum RecurrenceFrequency {
+OneTime
+Weekly
+Monthly
+Quarterly
+SemiAnnual
+Yearly
+}
+
+enum CategoryType {
+Housing
+Transportation
+Food
+Healthcare
+Education
+Utilities
+Entertainment
+Insurance
+Taxes
+Salary
+Investment
+RentalIncome
+FamilyContribution
+Other
+}
+
+enum FinancialSourceType {
+Employer
+Rental
+Investment
+FamilyContribution
+Government
+Other
+}
+
+@enduml

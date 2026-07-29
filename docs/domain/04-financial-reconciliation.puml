@@ -1,0 +1,57 @@
+@startuml
+title Prumo - Financial Reconciliation Model
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+hide empty methods
+hide circle
+
+package "Financial Reconciliation" {
+
+class FinancialCommitment {
+    +id : UUID
+    +description : String
+    +plannedAmount : Money
+}
+
+class FinancialTransaction {
+    +id : UUID
+    +amount : Money
+    +planningType : PlanningType
+}
+
+class Reconciliation {
+    +id : UUID
+    +status : ReconciliationStatus
+    +variance : Money
+    +effectiveAmount : Money
+    +reconciledAt : LocalDateTime
+}
+
+FinancialCommitment "1" --> "*" Reconciliation
+
+FinancialTransaction "1" --> "0..1" Reconciliation
+
+}
+
+enum PlanningType {
+Planned
+Actual
+}
+
+enum ReconciliationStatus {
+PlannedOnly
+ActualOnly
+Matched
+DifferentAmount
+Ignored
+}
+
+FinancialTransaction --> PlanningType
+Reconciliation --> ReconciliationStatus
+
+@enduml

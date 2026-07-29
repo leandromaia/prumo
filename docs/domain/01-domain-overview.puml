@@ -1,0 +1,148 @@
+@startuml
+title Prumo - Domain Model Overview
+
+left to right direction
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+hide empty methods
+hide circle
+
+'====================================================
+' Financial Core
+'====================================================
+
+package "Financial Core" {
+
+class FinancialTransaction {
+    +id : UUID
+    +description : String
+    +amount : Money
+    +transactionDate : LocalDate
+    +transactionType : TransactionType
+    +planningType : PlanningType
+    +origin : TransactionOrigin
+    +status : TransactionStatus
+}
+
+class Category {
+    +id : UUID
+    +name : String
+}
+
+class Merchant {
+    +id : UUID
+    +name : String
+}
+
+class FinancialSource {
+    +id : UUID
+    +name : String
+}
+
+class RecurrencePattern {
+    +id : UUID
+    +frequency : RecurrenceFrequency
+    +startDate : LocalDate
+    +endDate : LocalDate
+}
+
+FinancialTransaction "*" --> "1" Category
+
+FinancialTransaction "*" --> "0..1" Merchant
+
+FinancialTransaction "*" --> "0..1" FinancialSource
+
+FinancialTransaction "*" --> "0..1" RecurrencePattern
+
+}
+
+'====================================================
+' Documents
+'====================================================
+
+package "Financial Documents" {
+
+abstract class FinancialDocument {
+    +id : UUID
+    +fileName : String
+    +importDate : LocalDateTime
+}
+
+class CreditCardStatement
+class BankStatement
+class Payslip
+class Boleto
+
+FinancialDocument <|-- CreditCardStatement
+FinancialDocument <|-- BankStatement
+FinancialDocument <|-- Payslip
+FinancialDocument <|-- Boleto
+
+FinancialDocument "1" --> "*" FinancialTransaction : generates >
+
+}
+
+'====================================================
+' Dashboard
+'====================================================
+
+package "Presentation" {
+
+class Dashboard
+
+class MonthlySummary
+
+Dashboard --> MonthlySummary
+
+MonthlySummary --> FinancialTransaction
+
+}
+
+'====================================================
+' Enumerations
+'====================================================
+
+enum TransactionType {
+Expense
+Income
+Investment
+}
+
+enum PlanningType {
+Planned
+Actual
+}
+
+enum TransactionOrigin {
+Manual
+CreditCardStatement
+BankStatement
+Payslip
+Boleto
+}
+
+enum TransactionStatus {
+Active
+Archived
+Cancelled
+}
+
+enum RecurrenceFrequency {
+OneTime
+Weekly
+Monthly
+Quarterly
+Yearly
+}
+
+FinancialTransaction --> TransactionType
+FinancialTransaction --> PlanningType
+FinancialTransaction --> TransactionOrigin
+FinancialTransaction --> TransactionStatus
+
+RecurrencePattern --> RecurrenceFrequency
+
+@enduml
