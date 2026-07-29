@@ -1,0 +1,90 @@
+@startuml
+title Prumo - Software Architecture
+
+top to bottom direction
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Family Steward" as User
+
+cloud "External Services" {
+
+component "LLM Provider\n(OpenAI / Claude)" as LLM
+
+}
+
+node "Client" {
+
+component "React SPA\n(TypeScript)" as React
+
+}
+
+node "Backend" {
+
+package "FastAPI Application" {
+
+component "REST API" as API
+
+package "Application Layer" {
+
+component "Expense Management"
+component "Income Management"
+component "Investment Management"
+component "Document Import"
+component "Dashboard"
+
+}
+
+package "Domain Layer" {
+
+component "Financial Domain"
+
+}
+
+package "Infrastructure Layer" {
+
+component "SQLite Repository"
+
+component "Document Storage"
+
+component "LLM Integration"
+
+}
+
+}
+
+database "SQLite" as DB
+
+folder "Documents\n(PDF Files)" as Docs
+
+}
+
+User --> React
+
+React --> API
+
+API --> "Expense Management"
+API --> "Income Management"
+API --> "Investment Management"
+API --> "Document Import"
+API --> Dashboard
+
+"Expense Management" --> "Financial Domain"
+"Income Management" --> "Financial Domain"
+"Investment Management" --> "Financial Domain"
+"Document Import" --> "Financial Domain"
+Dashboard --> "Financial Domain"
+
+"Financial Domain" --> "SQLite Repository"
+"Financial Domain" --> "Document Storage"
+"Financial Domain" --> "LLM Integration"
+
+"SQLite Repository" --> DB
+
+"Document Storage" --> Docs
+
+"LLM Integration" --> LLM
+
+@enduml
